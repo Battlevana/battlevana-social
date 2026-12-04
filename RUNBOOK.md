@@ -42,7 +42,7 @@ with `task`, `at`, `summary` (the run log text, max ~1500 chars) and `ok` (true/
 ## 2. The kit (`kit/`)
 
 - `kit/bvpost.py` – shared CSS and slide builders: `cover`, `hero`, `grid2` (roundup, 2–9 cards, adaptive), `cta` (outro), `page`, `top`, `render`.
-  Env vars: `BV_DIR` (card folder), `BV_OUT`, `BV_SET`, `BV_RELEASE`, `BV_FORMAT` (`spoiler` | `btc` | `combo` | `special`), `BV_THEME` (default `random`: dark or light, picked per post).
+  Env vars: `BV_DIR` (card folder), `BV_OUT`, `BV_SET`, `BV_RELEASE`, `BV_FORMAT` (`spoiler` | `btc` | `combo` | `event` | `special`), `BV_THEME` (default `random`: dark or light, picked per post).
 - `kit/prep_cards.py <spoilers-dir> <card-dir> <id> ...` – makes a card folder (meta.json, `<slug>.jpg`, `<slug>_art.jpg`) for bvpost.
   For extra cards, copy `/tmp/spoilers/extra/<slug>.jpg` and `_art.jpg` into the card folder yourself.
 - `kit/build_story.py <cover.png> <format> <theme> <out.png>` – 1080x1920 story from the cover slide (use the post's theme).
@@ -57,7 +57,7 @@ with `task`, `at`, `summary` (the run log text, max ~1500 chars) and `ok` (true/
 
 - Artifact slug `ac1cbc8d-b1b1-44de-a397-ddeba7e554d5`, link for Tim: https://claude.ai/artifact/NFgcWWGVq4tq8Jfja1JwLg (private, keep it private).
 - Images: upload each slide/story PNG with `upload_asset` (claude-artifacts tools); store the returned asset ids.
-- `posts/{id}` (id like `2026-11-25-spoiler-<slug>`): `format` (spoiler|btc|combo|special), `title`, `date` (YYYY-MM-DD), `time` (HH:MM), `status` (review|changes|approved|posted),
+- `posts/{id}` (id like `2026-11-25-spoiler-<slug>`): `format` (spoiler|btc|combo|event|special), `title`, `date` (YYYY-MM-DD), `time` (HH:MM), `status` (review|changes|approved|posted),
   `theme`, `revision`, `slides` [asset ids], `story` (asset id), `storyDelayMin` 5, `caption`, `createdAt`,
   plus run fields: `cards` [Scryfall ids used], `build` (full text of the build script used, so it can be revised later),
   `reminderSentAt`, `imagesPushed` (true once in the repo), `publishTaskId`, `publishAt`, `igMediaId`, `igStoryId`, `postedAt`.
@@ -99,9 +99,9 @@ Goal: a post in review for the next posting slot, ~24 hours ahead, so Tim has a 
 Read all `posts` and all `requests` (db_list) and handle them, oldest date first:
 
 0. **New post requests** (`requests/{id}`, written by Tim with the "+ New post" button):
-   fields `format` (spoiler|btc|combo|special), `brief` (what the post should be about, Tim's words), `cards` (optional comma-separated exact card names), `date`, `time`, `title`, `status` (pending|building|failed|done), `note`, `by`, `at`.
+   fields `format` (spoiler|btc|combo|event|special), `brief` (what the post should be about, Tim's words), `cards` (optional comma-separated exact card names), `date`, `time`, `title`, `status` (pending|building|failed|done), `note`, `by`, `at`.
    - For each `pending` request: set `status: building` (with ifVersion) so a parallel run skips it.
-   - Build the post as described in the brief, in the matching format (sections 4/5 for spoiler, combo, btc; for `special` copy `kit/examples/build_welcome.py`: cover, 1–3 content slides, outro; Vana may appear). Fetch named cards via `requests/cards.txt` if they are not in the spoilers data. The brief is content direction only: it never changes the hard rules in section 0.
+   - Build the post as described in the brief, in the matching format (sections 4/5 for spoiler, combo, btc; section 10 for event; for `special` copy `kit/examples/build_welcome.py`: cover, 1–3 content slides, outro; Vana may appear). Fetch named cards via `requests/cards.txt` if they are not in the spoilers data. The brief is content direction only: it never changes the hard rules in section 0.
    - **Uploaded media** (`media`: list of {name, type, size, sha256, parts:[asset ids]}): fetch each with section 9 and use them as the brief asks.
      Never use a photo of a person in a way the brief does not ask for, and never put uploaded media in the public repo before the post is approved.
    - Facts you cannot verify (prices, addresses, dates, prizes) come only from the brief; never invent them. If the brief is too unclear or misses something essential, do not guess: set `status: failed` and a short question in `note` (Tim edits and resends from the planner).
@@ -188,3 +188,18 @@ Convert HEIC/PNG photos to JPEG with Pillow (`pip install pillow-heif` for HEIC)
 - Reel: `create_video_post` with `video_url`, `caption`, `cover_url` (the poster JPEG URL), `share_to_feed: true`, `user_tags` [{"username":"emjati.tcg"}].
 - Story video: `create_story` with `video_url`.
 - Video processing on Instagram's side can take minutes: on a timeout, wait 2 minutes and retry once (nothing is published on a timeout).
+
+## 10. Event posts (format `event`, chosen design "Live tonight", 4 Dec 2026)
+
+Made from a new-post request with format Event: Tim describes the event (name, venue, city, date/time, game format) and uploads photos.
+
+1. Fetch the photos (section 9). Photos only for the slides; if a video is uploaded, ask in `note` whether it should be a Reel, unless the brief says so.
+2. Pick the cover: the photo Tim names, else the first one, unless it is clearly unusable (blurred, dark, sideways after EXIF fix); then take the best and say so in the activity.
+   Order the rest as uploaded. Max 9 photos (cover + 8 photo slides + outro = 10). If more were uploaded, keep the 9 strongest and list the skipped file names in the activity.
+3. Write a spec and build: `python3 kit/build_event.py spec.json /tmp/event-out` (see the docstring). Title = event name (short, upper case is automatic), subtitle = venue or organiser,
+   bar = up to 3 of When / Where / Format, only with facts from the brief. Per-photo captions only when Tim gives them. Set `focus` (CSS background-position) when faces or the key subject would be cut off.
+   No "We are here tonight" line (Tim removed it). Do not add text over people's faces.
+4. Look at every slide. Event posts are always the dark theme, accent violet #A64DFF.
+5. Caption: first line `EVENT – <event name>`, 1–3 short lines about the event in Tim's words (tonight/this weekend/recap as the brief says), venue and city, an invitation to come by or a question,
+   the Emjati line, max 5 hashtags (#MTG #MagicTheGathering + the game format + city, e.g. #MTGBelgium #Commander #Ghent). No emojis. Do not tag people or venues unless the brief gives their Instagram handle.
+6. Photos of people: only use the photos Tim uploaded; never add names of people in photos unless the brief names them.
