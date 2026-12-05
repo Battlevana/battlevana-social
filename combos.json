@@ -1,0 +1,354 @@
+{
+"Sol Ring": [
+{
+"id": "513-5034--46",
+"cards": [
+"Hullbreaker Horror",
+"Sol Ring"
+],
+"produces": [
+"Infinite colorless mana",
+"Infinite storm count"
+],
+"identity": "U",
+"description": "Activate Sol Ring by tapping it, adding {C} {C}.\nCast the permanent that can be cast using {C} by paying its mana cost.\nHullbreaker Horror triggers, returning Sol Ring from the battlefield to your hand.\nCast Sol Ring by paying {1}. \nHullbreaker Horror triggers, returning the permanent cast in step 2 from the battlefield to your hand.\nRepeat.\nIf the permanent can be cast by paying {0}, this combo nets infinite colorless mana.",
+"url": "https://commanderspellbook.com/combo/513-5034--46"
+},
+{
+"id": "1170-4761-5034",
+"cards": [
+"Teferi, Time Raveler",
+"Displacer Kitten",
+"Sol Ring"
+],
+"produces": [
+"Infinite card draw",
+"Infinite draw triggers",
+"Near-infinite colorless mana",
+"Near-infinite storm count"
+],
+"identity": "WU",
+"description": "Cast Sol Ring by paying {1}.\nDisplacer Kitten triggers, blinking Teferi.\nActivate Sol Ring by tapping it, adding {C}{C}.\nActivate Teferi's second loyalty ability by removing three loyalty counters from it, returning Sol Ring from the battlefield to your hand and drawing a card.\nRepeat.",
+"url": "https://commanderspellbook.com/combo/1170-4761-5034"
+},
+{
+"id": "542-5034",
+"cards": [
+"Tidespout Tyrant",
+"Sol Ring"
+],
+"produces": [
+"Infinite colorless mana",
+"Infinite storm count"
+],
+"identity": "U",
+"description": "Cast Sol Ring by paying its mana cost.\nTidespout Tyrant triggers, returning a nontoken permanent that can be cast using {C} from the battlefield to your hand.\nActivate Sol Ring by tapping it, adding {C}{C}.\nCast the nontoken permanent returned in step 2 by paying its mana cost.\nTidespout Tyrant triggers, returning Sol Ring from the battlefield to your hand.\nRepeat.",
+"url": "https://commanderspellbook.com/combo/542-5034"
+},
+{
+"id": "1792-5034-5864",
+"cards": [
+"Valley Floodcaller",
+"Retraction Helix",
+"Sol Ring"
+],
+"produces": [
+"Infinite storm count",
+"Infinite untap of some creatures you control",
+"Infinite power and toughness for certain creatures until end of turn",
+"Infinite colorless mana"
+],
+"identity": "U",
+"description": "Cast Retraction Helix by paying {U}, targeting a Bird, Rat, Otter and/or Frog you control that does not have summoning sickness.\nValley Floodcaller triggers, giving Birds, Otters, Frogs and Rats you control +1/+1 until end of turn and untapping them.\nResolve Retraction Helix.\nCast Sol Ring by paying its mana cost.\nValley Floodcaller triggers, giving Birds, Otters, Frogs and Rats you control +1/+1 until end of turn and untapping them.\nActivate Sol Ring by tapping it, adding {C}{C}.\nActivate the creature targeted by Retraction Helix by tapping it, returning Sol Ring from the battlefield to your hand.\nRepeat from step 4.",
+"url": "https://commanderspellbook.com/combo/1792-5034-5864"
+},
+{
+"id": "1020-1117-2866-4659-5034",
+"cards": [
+"Scrap Trawler",
+"Myr Retriever",
+"Krark-Clan Ironworks",
+"Sol Ring",
+"Junk Diver"
+],
+"produces": [
+"Infinite blinking of some artifacts",
+"Infinite colorless mana",
+"Infinite death triggers",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite storm count"
+],
+"identity": "C",
+"description": "Activate Krark-Clan Ironworks by sacrificing Myr Retriever, adding {C}{C}.\nMyr Retriever dies, triggering itself and Scrap Trawler.\nResolve the Myr Retriever trigger, returning Junk Diver from your graveyard to your hand.\nResolve the Scrap Trawler trigger, returning Sol Ring from your hand to your graveyard.\nCast Sol Ring by paying {1}.\nActivate Sol Ring by tapping it, adding {C}{C}.\nActivate Krark-Clan Ironworks by sacrificing Sol Ring, adding {C}{C}.\nScrap Trawler triggers, choose not to return an artifact to your hand.\nCast Junk Diver by paying {3}.\nActivate Krark-Clan Ironworks by sacrificing Junk Diver, adding {C}{C}.\nJunk Diver dies, triggering itself and Scrap Trawler.\nResolve the Junk Diver trigger, returning Myr Retriever from your graveyard to your hand.\nResolve the Scrap Trawler trigger, returning Sol Ring from your graveyard to your hand.\nRepeat steps 5-8 one additional time.\nCast Myr Retriever by paying {2}.\nRepeat from step 1.",
+"url": "https://commanderspellbook.com/combo/1020-1117-2866-4659-5034"
+},
+{
+"id": "1458-5034-5864",
+"cards": [
+"Valley Floodcaller",
+"Banishing Knack",
+"Sol Ring"
+],
+"produces": [
+"Infinite storm count",
+"Infinite untap of some creatures you control",
+"Infinite power and toughness for certain creatures until end of turn",
+"Infinite colorless mana"
+],
+"identity": "U",
+"description": "Cast Banishing Knack by paying {U}, targeting a Bird, Rat, Otter and/or Frog you control that does not have summoning sickness.\nValley Floodcaller triggers, giving Birds, Otters, Frogs and Rats you control +1/+1 until end of turn and untapping them.\nResolve Banishing Knack.\nCast Sol Ring by paying its mana cost.\nValley Floodcaller triggers, giving Birds, Otters, Frogs and Rats you control +1/+1 until end of turn and untapping them.\nActivate Sol Ring by tapping it, adding {C}{C}.\nActivate the creature targeted by Banishing Knack by tapping it, returning Sol Ring from the battlefield to your hand.\nRepeat from step 4.",
+"url": "https://commanderspellbook.com/combo/1458-5034-5864"
+},
+{
+"id": "132-2645-5034",
+"cards": [
+"Myr Welder",
+"Staff of Domination",
+"Sol Ring"
+],
+"produces": [
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Infinite colorless mana",
+"Tap all creatures opponents control"
+],
+"identity": "C",
+"description": "Activate Myr Welder using Sol Ring's ability by tapping it, adding {C}{C}\nActivate Myr Welder using Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+"url": "https://commanderspellbook.com/combo/132-2645-5034"
+},
+{
+"id": "2866-4659-4986-5034",
+"cards": [
+"Teshar, Ancestor's Apostle",
+"Sol Ring",
+"Scrap Trawler",
+"Krark-Clan Ironworks"
+],
+"produces": [
+"Infinite creature LTB",
+"Infinite creature ETB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinite colorless mana"
+],
+"identity": "W",
+"description": "Cast Sol Ring by paying {1}.\nTeshar triggers, returning Scrap Trawler from your graveyard to the battlefield.\nActivate Sol Ring by tapping it, adding {C}{C}.\nActivate Krark-Clan Ironworks by sacrificing Sol Ring.\nWhen Sol Ring leaves the battlefield, Scrap Trawler triggers, returning any mana value 0 artifact from your graveyard to the battlefield.\nActivate Krark-Clan Ironworks by sacrificing Scrap Trawler.\nWhen Scrap Trawler dies, it triggers, returning Sol Ring from your graveyard to the battlefield.\nRepeat.",
+"url": "https://commanderspellbook.com/combo/2866-4659-4986-5034"
+},
+{
+"id": "2829-2866-4986-5034",
+"cards": [
+"Teshar, Ancestor's Apostle",
+"Sol Ring",
+"Scrap Trawler",
+"Arcbound Ravager"
+],
+"produces": [
+"Infinite creature LTB",
+"Infinite creature ETB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinite colorless mana",
+"Infinite +1/+1 counters on a creature"
+],
+"identity": "W",
+"description": "Cast Sol Ring by paying {1}.\nTeshar triggers, returning Scrap Trawler from your graveyard to the battlefield.\nActivate Sol Ring by tapping it, adding {C}{C}.\nActivate Arcbound Ravager by sacrificing Sol Ring.\nWhen Sol Ring leaves the battlefield, Scrap Trawler triggers, returning any mana value 0 artifact from your graveyard to the battlefield.\nResolve the Arcbound Ravager ability.\nActivate Arcbound Ravager by sacrificing Scrap Trawler.\nWhen Scrap Trawler dies, it triggers, returning Sol Ring from your graveyard to the battlefield.\nResolve the Arcbound Ravager ability.\nRepeat.",
+"url": "https://commanderspellbook.com/combo/2829-2866-4986-5034"
+},
+{
+"id": "2645-3918-5034",
+"cards": [
+"Trazyn the Infinite",
+"Staff of Domination",
+"Sol Ring"
+],
+"produces": [
+"Infinite card draw",
+"Infinite colorless mana",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite mana creatures you control can produce",
+"Infinite untap of creatures you control",
+"Tap all creatures opponents control"
+],
+"identity": "B",
+"description": "Activate Trazyn using Sol Ring's ability by tapping it, adding {C}{C}.\nActivate Trazyn using Staff of Domination's first ability by paying {1}, untapping it.\nRepeat.",
+"url": "https://commanderspellbook.com/combo/2645-3918-5034"
+},
+{
+"id": "3094-3557-5034",
+"cards": [
+"Brago, King Eternal",
+"Lithoform Engine",
+"Sol Ring"
+],
+"produces": [
+"Infinite blinking of nonland permanents",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite mana artifacts you control can produce"
+],
+"identity": "WU",
+"description": "Deal combat damage with Brago.\nBrago triggers.\nIn response, activate artifacts you control by tapping them, adding at least {C}{C}.\nActivate Lithoform Engine's first ability by paying {2} and tapping it, copying Brago's triggered ability.\nResolve the copied triggered ability, blinking Lithoform Engine, the artifacts that tapped for mana, and any number of nonland permanents you control.\nRepeat from step 3.",
+"url": "https://commanderspellbook.com/combo/3094-3557-5034"
+},
+{
+"id": "1170-1393-2364-5034",
+"cards": [
+"Displacer Kitten",
+"Aether Channeler",
+"Mana Vault",
+"Sol Ring"
+],
+"produces": [
+"Infinite colorless mana",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite storm count"
+],
+"identity": "U",
+"description": "Activate Sol Ring by tapping it, adding {C}{C}.\nCast Mana Vault by paying {1}.\nDisplacer Kitten triggers, blinking Aether Channeler.\nWhen Aether Channeler enters the battlefield, it triggers, returning Sol Ring from the battlefield to your hand.\nActivate Mana Vault by tapping it, adding {C}{C}{C}.\nCast Sol Ring by paying {0}.\nDisplacer Kitten triggers, blinking Aether Channeler.\nWhen Aether Channeler enters the battlefield, it triggers, returning Mana Vault from the battlefield to your hand.\nRepeat.",
+"url": "https://commanderspellbook.com/combo/1170-1393-2364-5034"
+},
+{
+"id": "1247-3918-5034",
+"cards": [
+"Trazyn the Infinite",
+"Pili-Pala",
+"Sol Ring"
+],
+"produces": [
+"Infinite colored mana",
+"Infinite colorless mana"
+],
+"identity": "B",
+"description": "Activate Trazyn using Sol Ring's ability by tapping it, adding {C}{C}.\nActivate Trazyn using Pili-Pala's ability by paying {2} and untapping it, adding one mana of any color.\nRepeat.",
+"url": "https://commanderspellbook.com/combo/1247-3918-5034"
+},
+{
+"id": "1458-3459-5034",
+"cards": [
+"Battered Golem",
+"Banishing Knack",
+"Sol Ring"
+],
+"produces": [
+"Infinite storm count",
+"Infinite colorless mana"
+],
+"identity": "U",
+"description": "Cast Banishing Knack by paying {U}, targeting Battered Golem.\nActivate Sol Ring by tapping it, adding {C}{C}.\nActivate Battered Golem by tapping it, returning Sol Ring from the battlefield to your hand.\nCast Sol Ring by paying {1}.\nSol Ring enters the battlefield, triggering Battered Golem, untapping Battered Golem.\nRepeat from step 2.",
+"url": "https://commanderspellbook.com/combo/1458-3459-5034"
+},
+{
+"id": "1987-4423-5034-5243",
+"cards": [
+"Ghostly Flicker",
+"Mystic Sanctuary",
+"Sol Ring",
+"The Reality Chip"
+],
+"produces": [
+"Infinite artifact ETB",
+"Infinite artifact LTB",
+"Infinite landfall triggers",
+"Infinite magecraft triggers",
+"Infinite storm count"
+],
+"identity": "U",
+"description": "Activate Mystic Sanctuary and Sol Ring by tapping them, adding {2}{U}.\nCast Ghostly Flicker either from your hand or from the top of your library by paying {2}{U}, blinking Mystic Sanctuary and Sol Ring.\nWhen Mystic Sanctuary enters untapped, it triggers, putting Ghostly Flicker from your graveyard onto the top of your library.\nRepeat.",
+"url": "https://commanderspellbook.com/combo/1987-4423-5034-5243"
+},
+{
+"id": "3918-4038-5034",
+"cards": [
+"Trazyn the Infinite",
+"Farmstead Gleaner",
+"Sol Ring"
+],
+"produces": [
+"Infinite +1/+1 counters on a creature"
+],
+"identity": "B",
+"description": "Activate Trazyn using Sol Ring's ability by tapping it, adding {C}{C}.\nActivate Trazyn using Farmstead Gleaner's ability by paying {2} and untapping it, putting a +1/+1 counter on Trazyn.\nRepeat.",
+"url": "https://commanderspellbook.com/combo/3918-4038-5034"
+},
+{
+"id": "74-617-5034",
+"cards": [
+"Voltaic Key",
+"The Enigma Jewel // Locus of Enlightenment",
+"Sol Ring"
+],
+"produces": [
+"Infinite untap of artifacts you control",
+"Infinite colorless mana",
+"Infinite mana artifacts you control can produce"
+],
+"identity": "U",
+"description": "Activate Sol Ring by tapping it, adding {C}{C}.\nActivate Voltaic Key by paying {1} and tapping it, targeting Sol Ring.\nLocus of Enlightenment triggers, copying Voltaic Key's ability, targeting Voltaic Key.\nResolve both Voltaic Key abilities, untapping it and Sol Ring.\nRepeat.",
+"url": "https://commanderspellbook.com/combo/74-617-5034"
+},
+{
+"id": "1690-1976-2538-5034",
+"cards": [
+"Jhoira, Weatherlight Captain",
+"Words of Wind",
+"Etherium Sculptor",
+"Sol Ring"
+],
+"produces": [
+"Infinite storm count",
+"Return all permanents opponents control to their owner's hand",
+"Infinite creature LTB",
+"Infinite creature ETB",
+"Mass Land Denial"
+],
+"identity": "UR",
+"description": "Activate Sol Ring by tapping it, adding {C}{C}.\nActivate Words of Wind by paying {1}.\nCast an artifact by paying {0}.\nJhoira triggers, causing each player to return a permanent they control from the battlefield to their hand due to Words of Wind, with you returning Sol Ring to your hand.\nActivate Words of Wind by paying {1}.\nCast Sol Ring by paying {0}.\nJhoira triggers, causing each player to return a permanent they control from the battlefield to their hand due to Words of Wind, with you returning the artifact cast in step 3 to your hand.\nRepeat.",
+"url": "https://commanderspellbook.com/combo/1690-1976-2538-5034"
+},
+{
+"id": "457-1170-4331-5034",
+"cards": [
+"Drafna, Founder of Lat-Nam",
+"Urza, Lord High Artificer",
+"Displacer Kitten",
+"Sol Ring"
+],
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite storm count",
+"Infinite tapped creature tokens"
+],
+"identity": "U",
+"description": "Cast Sol Ring by paying {1}.\nDisplacer Kitten triggers, blinking Urza.\nUrza enters the battlefield, creating a 0/0 Construct artifact creature token.\nActivate Urza's second ability by tapping the Construct, adding {U}.\nSol Ring resolves.\nActivate Sol Ring by tapping it, adding {C}{C}.\nActivate Drafna's first ability by paying {1}{U}, returning Sol Ring from the battlefield to your hand.\nRepeat.",
+"url": "https://commanderspellbook.com/combo/457-1170-4331-5034"
+},
+{
+"id": "1458-3338-5034",
+"cards": [
+"Mirran Spy",
+"Banishing Knack",
+"Sol Ring"
+],
+"produces": [
+"Infinite colorless mana",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite storm count"
+],
+"identity": "U",
+"description": "Cast Banishing Knack by paying {U}, targeting Mirran Spy.\nActivate Sol Ring by tapping it, adding {C}{C}.\nActivate Mirran Spy by tapping it, returning Sol Ring from the battlefield to your hand.\nCast Sol Ring by paying {1}.\nMirran Spy triggers, untapping itself.\nRepeat from step 2.",
+"url": "https://commanderspellbook.com/combo/1458-3338-5034"
+}
+]
+}
