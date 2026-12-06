@@ -15,7 +15,7 @@ shadow = "rgba(0,0,0,.6)" if theme == "dark" else "rgba(0,27,46,.25)"
 cover_uri = pathlib.Path(cover).resolve().as_uri()
 
 html = f"""<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{{font-family:Blanka;src:url({(B/'assets/blanka.otf').as_uri()})}}
+@font-face{{font-family:Cinzel;src:url({(B/'assets/cinzel.ttf').as_uri()});font-weight:400 900}}
 @font-face{{font-family:OpenSans;src:url({(B/'assets/opensans.ttf').as_uri()});font-weight:300 800}}
 *{{margin:0;padding:0;box-sizing:border-box}}
 html,body{{width:1080px;height:1920px;overflow:hidden;background:{bg}}}
@@ -23,7 +23,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:{bg}}}
 .bg{{position:absolute;inset:-80px;background:url({cover_uri}) center/cover;filter:blur(40px) saturate(1.1);opacity:{'.55' if theme=='dark' else '.35'}}}
 .veil{{position:absolute;inset:0;background:{veil}}}
 .top{{position:absolute;top:280px;left:0;right:0;display:flex;justify-content:center}}
-.tag{{background:{ACC};color:{label_ink};font-family:Blanka;font-size:40px;letter-spacing:4px;padding:16px 34px 11px;border-radius:8px}}
+.tag{{background:{ACC};color:{label_ink};font-family:Cinzel;font-weight:700;font-size:40px;letter-spacing:4px;padding:14px 34px;border-radius:8px}}
 .card{{position:absolute;left:90px;top:400px;width:900px;border-radius:22px;box-shadow:0 34px 80px {shadow}}}
 .bot{{position:absolute;top:1560px;left:80px;right:80px;text-align:center;font-size:32px;font-weight:700;line-height:1.3}}
 .bot span{{display:block;font-size:24px;font-weight:600;opacity:.75;margin-top:6px;letter-spacing:2px}}

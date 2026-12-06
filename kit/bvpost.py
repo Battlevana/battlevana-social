@@ -18,7 +18,7 @@ RELEASE = os.environ.get("BV_RELEASE", "")
 e = html.escape
 
 CSS = """
-@font-face{font-family:Blanka;src:url(assets/blanka.otf)}
+@font-face{font-family:Cinzel;src:url(assets/cinzel.ttf);font-weight:400 900}
 @font-face{font-family:OpenSans;src:url(assets/opensans.ttf);font-weight:300 800}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1350px;overflow:hidden;background:#001B2E}
@@ -28,7 +28,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#001B2E}
  radial-gradient(ellipse 70% 45% at 50% 47%, rgba(241,70,36,.30), rgba(241,70,36,0) 70%),
  linear-gradient(180deg, rgba(0,27,46,.92) 0%, rgba(0,27,46,.35) 22%, rgba(0,27,46,.35) 68%, rgba(0,27,46,.97) 86%)}
 .top{position:absolute;top:56px;left:64px;right:64px;display:flex;align-items:center;justify-content:space-between}
-.tag{background:#F14624;color:#fff;font-family:Blanka;font-size:30px;letter-spacing:3px;padding:14px 26px 10px;border-radius:6px}
+.tag{background:#F14624;color:#fff;font-family:Cinzel;font-weight:700;font-size:30px;letter-spacing:3px;padding:12px 26px;border-radius:6px}
 .set{text-align:right;font-weight:700;font-size:22px;letter-spacing:2.5px;text-transform:uppercase;line-height:1.3;opacity:.92}
 .set small{display:block;font-weight:400;font-size:18px;letter-spacing:1.5px;opacity:.75;text-transform:none}
 .card{display:block;border-radius:4.6%/3.4%;box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 3px rgba(246,246,246,.08)}
@@ -36,7 +36,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#001B2E}
 .logo img{width:150px}
 .logo span{font-size:16px;font-weight:600;letter-spacing:2px;opacity:.8}
 .bottom{position:absolute;left:64px;right:64px;bottom:56px;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
-.name{font-family:Blanka;font-size:50px;line-height:1.05;letter-spacing:1.5px}
+.name{font-family:Cinzel;font-weight:700;font-size:50px;line-height:1.05;letter-spacing:1.5px}
 .name em{display:block;font-style:normal;font-size:28px;letter-spacing:3px;color:#F14624;margin-top:4px}
 .meta{margin-top:12px;font-size:22px;font-weight:600;display:flex;align-items:center;gap:14px}
 .rar{display:inline-block;padding:5px 14px;border-radius:20px;font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;border:2px solid #F14624;color:#F14624}
@@ -53,7 +53,7 @@ def top(tag):
     return f'<div class="top"><div class="tag">{e(tag)}</div><div class="set">{e(SET)}<small>Release {RELEASE}</small></div></div>'
 
 def split_name(n):
-    n = n.split(" // ")[0].replace('"', "")
+    n = n.split(" // ")[0]
     if ", " in n:
         a, b = n.split(", ", 1)
         return f"{e(a)}<em>{e(b)}</em>"
@@ -123,7 +123,7 @@ def grid2(slugs, label, idx, total, sub=""):
                   f'<div style="font-weight:700;font-size:{19 if n>6 else 21}px;line-height:1.2">{e(nm)}</div>'
                   f'<div style="font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#F14624">{e(c["r"])}{rep}</div></div>')
     body = (top("SPOILER ROUNDUP") + f'<div class="count">{idx} / {total}</div>'
-            f'<div style="position:absolute;top:150px;left:64px;font-family:Blanka;font-size:44px;letter-spacing:2px">{e(label)}'
+            f'<div style="position:absolute;top:150px;left:64px;font-family:Cinzel;font-weight:700;font-size:44px;letter-spacing:2px">{e(label)}'
             f'<span style="font-family:OpenSans;font-size:20px;font-weight:600;letter-spacing:1px;opacity:.7;margin-left:18px">{n} cards{(" · " + e(sub)) if sub else ""}</span></div>'
             f'<div style="position:absolute;top:225px;left:0;right:0;display:flex;flex-wrap:wrap;gap:{gap};justify-content:center;padding:0 {int((1080-cols*w-(cols-1)*gx)/2)}px">{cells}</div>'
             f'<div class="bottom" style="align-items:center;justify-content:flex-end">{LOGO}</div>')
@@ -164,7 +164,8 @@ def theme(h, mode, fmt):
 
 def render(slides):
     mode = THEME; fmt = os.environ.get("BV_FORMAT", "spoiler")
-    slides = [(n, theme(h, mode, fmt)) for n, h in slides]
+    # older stored build scripts may still say Blanka: render them in Cinzel (brand font since 6 Dec 2026)
+    slides = [(n, theme(h.replace("font-family:Blanka;", "font-family:Cinzel;font-weight:700;"), mode, fmt)) for n, h in slides]
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--allow-file-access-from-files"])
         pg = b.new_page(viewport={"width": 1080, "height": 1350})

@@ -17,7 +17,7 @@ def glow_bg():
 
 def step(n, title, text):
     return ('<div style="display:flex;gap:30px;align-items:flex-start;background:rgba(0,27,46,.5);border:2px solid rgba(246,246,246,.14);border-radius:16px;padding:30px 32px">'
-            f'<div style="font-family:Blanka;font-size:64px;line-height:1;color:#F14624;width:60px;flex-shrink:0">{n}</div>'
+            f'<div style="font-family:Cinzel;font-weight:700;font-size:64px;line-height:1;color:#F14624;width:60px;flex-shrink:0">{n}</div>'
             f'<div><div style="font-size:34px;font-weight:800">{e(title)}</div>'
             f'<div style="font-size:28px;line-height:1.38;margin-top:8px;opacity:.9">{e(text)}</div></div></div>')
 

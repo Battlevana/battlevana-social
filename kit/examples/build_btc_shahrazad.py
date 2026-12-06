@@ -31,17 +31,17 @@ cover = page(head() +
 # nested games visual
 nested = ('<div style="height:470px;display:flex;align-items:center;justify-content:center">'
   '<div style="width:900px;height:430px;border:3px solid rgba(246,246,246,.55);border-radius:22px;padding:22px 26px;position:relative">'
-  '<div style="font-family:Blanka;font-size:30px;letter-spacing:2px">YOUR GAME</div>'
+  '<div style="font-family:Cinzel;font-weight:700;font-size:30px;letter-spacing:2px">YOUR GAME</div>'
   '<div style="position:absolute;left:90px;right:90px;top:80px;bottom:26px;border:3px solid #F14624;border-radius:18px;padding:20px 24px;background:rgba(241,70,36,.08)">'
-  '<div style="font-family:Blanka;font-size:28px;letter-spacing:2px;color:#F14624">SUBGAME</div>'
+  '<div style="font-family:Cinzel;font-weight:700;font-size:28px;letter-spacing:2px;color:#F14624">SUBGAME</div>'
   '<div style="position:absolute;left:80px;right:80px;top:76px;bottom:24px;border:3px dashed rgba(246,246,246,.6);border-radius:14px;padding:18px 22px">'
-  '<div style="font-family:Blanka;font-size:24px;letter-spacing:2px">SUB-SUBGAME</div>'
+  '<div style="font-family:Cinzel;font-weight:700;font-size:24px;letter-spacing:2px">SUB-SUBGAME</div>'
   '<div style="position:absolute;left:60px;right:60px;top:66px;bottom:20px;border:3px dashed rgba(241,70,36,.7);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;letter-spacing:8px;opacity:.85">. . .</div>'
   '</div></div></div></div>')
 
 banned = ('<div style="height:470px;position:relative;display:flex;align-items:center;justify-content:center">'
   f'<img class="card" src="{CARD}" style="width:320px;transform:rotate(-4deg);filter:saturate(.6) brightness(.85)">'
-  '<div style="position:absolute;transform:rotate(-12deg);border:6px solid #F14624;color:#F14624;font-family:Blanka;font-size:76px;letter-spacing:6px;padding:10px 34px 4px;background:rgba(0,27,46,.82);border-radius:8px">BANNED</div></div>')
+  '<div style="position:absolute;transform:rotate(-12deg);border:6px solid #F14624;color:#F14624;font-family:Cinzel;font-weight:700;font-size:76px;letter-spacing:6px;padding:10px 34px 4px;background:rgba(0,27,46,.82);border-radius:8px">BANNED</div></div>')
 
 rule = ('<div style="height:470px;display:flex;align-items:center">'
   '<div style="width:100%;background:rgba(246,246,246,.95);color:#001B2E;border-radius:18px;padding:44px 50px;box-shadow:0 24px 60px rgba(0,0,0,.6)">'

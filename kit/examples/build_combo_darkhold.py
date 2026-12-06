@@ -10,7 +10,7 @@ def head():
     return ('<div class="top"><div class="tag">NEW COMBO</div>'
             '<div class="set">Commander<small>Darkhold Destiny · 9 Apr 2027</small></div></div>')
 
-plus = '<div style="font-family:Blanka;font-size:120px;color:#F14624;line-height:1">+</div>'
+plus = '<div style="font-family:Cinzel;font-weight:700;font-size:120px;color:#F14624;line-height:1">+</div>'
 
 cover = page(head() +
     '<div style="position:absolute;top:190px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:26px">'
@@ -22,7 +22,7 @@ cover = page(head() +
 
 def step(n, title, text, thumb):
     return ('<div style="display:flex;gap:30px;align-items:center;background:rgba(0,27,46,.55);border:2px solid rgba(246,246,246,.12);border-radius:18px;padding:22px 30px">'
-            f'<div style="font-family:Blanka;font-size:70px;color:#F14624;width:64px;text-align:center;flex-shrink:0">{n}</div>'
+            f'<div style="font-family:Cinzel;font-weight:700;font-size:70px;color:#F14624;width:64px;text-align:center;flex-shrink:0">{n}</div>'
             f'<div style="flex:1"><div style="font-weight:800;font-size:33px;margin-bottom:10px">{title}</div>'
             f'<div style="font-size:28px;line-height:1.42;opacity:.92">{text}</div></div>'
             f'<img class="card" src="{thumb}" style="width:140px;flex-shrink:0;box-shadow:0 10px 24px rgba(0,0,0,.5)"></div>')

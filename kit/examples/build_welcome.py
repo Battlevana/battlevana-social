@@ -58,7 +58,7 @@ feed = page(glow_bg() + head() +
     '<div class="hook" style="font-size:36px;margin-top:28px">Follow along for</div>'
     '<div style="display:flex;flex-direction:column;gap:28px;margin-top:44px">' + "".join(
       f'<div style="display:flex;align-items:center;gap:26px;background:rgba(0,27,46,.5);border:2px solid rgba(246,246,246,.14);border-radius:16px;padding:36px 32px">'
-      f'<div style="background:{c};color:{tc};font-family:Blanka;font-size:30px;letter-spacing:3px;padding:12px 20px 8px;border-radius:6px;flex-shrink:0">{t}</div>'
+      f'<div style="background:{c};color:{tc};font-family:Cinzel;font-weight:700;font-size:30px;letter-spacing:3px;padding:12px 20px 8px;border-radius:6px;flex-shrink:0">{t}</div>'
       f'<div style="font-size:32px;line-height:1.35">{d}</div></div>'
       for t, c, tc, d in [
         ("NEW SPOILERS", "#F24624", "#fff", "The newest cards, the moment they are revealed."),

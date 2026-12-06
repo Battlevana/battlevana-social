@@ -48,7 +48,7 @@ with `task`, `at`, `summary` (the run log text, max ~1500 chars) and `ok` (true/
 - `kit/build_story.py <cover.png> <format> <theme> <out.png>` – 1080x1920 story from the cover slide (use the post's theme).
 - `kit/examples/` – the real build scripts of earlier posts (big spoiler carousel, combo, two Behind the Card posts, welcome with Vana). Copy the closest one as a starting point.
 - `kit/vana/` – mascot cut-outs (Vana, the Gatherer of Planes): full, smile, laugh, wink, thinking.
-- Fonts: Blanka (titles; has no `, : "` glyphs, so split names at the comma into the `<em>` subtitle, strip quotes) and Open Sans.
+- Fonts: **Cinzel** (titles and labels, weight 700; brand font since 6 Dec 2026, replaces Blanka; full punctuation, so names and titles can be written in full) and Open Sans. `kit/assets/cinzel.ttf` (OFL). Card names are still split at the comma into the `<em>` subtitle as a layout choice. Posts already live keep Blanka.
 - Colour per format: Special (announcements, events, anything else) #F24624 with tag text BATTLEVANA or a short topic word, Spoiler #F24624, Behind the Card #8FFE07 dark / #2372C8 light, New Combo #C9A127 (darker #86680F for small text on light; handled by `theme()`).
 - Posts 1080x1350, stories 1080x1920 (keep the top ~250px and bottom ~340px free). Export JPEG quality 90 (Instagram limit 8 MB, max 10 carousel items).
 - Always look at the rendered PNGs (Read tool) before uploading: no overlapping text, nothing cut off, readable contrast.

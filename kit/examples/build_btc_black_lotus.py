@@ -34,12 +34,12 @@ text_panel = ('<div style="display:flex;gap:40px;align-items:center;height:470px
 
 banned = ('<div style="height:470px;display:flex;flex-direction:column;justify-content:center;gap:20px">' + "".join(
     f'<div style="display:flex;justify-content:space-between;align-items:center;background:rgba(0,27,46,.82);color:#F6F6F6;border:2px solid {ACC};border-radius:16px;padding:26px 36px">'
-    f'<div style="font-size:34px;font-weight:700">{f}</div><div style="font-family:Blanka;font-size:36px;letter-spacing:3px;color:{ACC}">{s}</div></div>'
+    f'<div style="font-size:34px;font-weight:700">{f}</div><div style="font-family:Cinzel;font-weight:700;font-size:36px;letter-spacing:3px;color:{ACC}">{s}</div></div>'
     for f, s in [("Vintage", "RESTRICTED"), ("Legacy", "BANNED"), ("Commander", "BANNED")]) + '</div>')
 
 def row(year, price, note):
     return ('<div style="display:flex;align-items:center;gap:28px;background:rgba(0,27,46,.82);color:#F6F6F6;border-radius:14px;padding:16px 30px;border-left:8px solid '
-            f'{ACC}"><div style="font-family:Blanka;font-size:34px;width:120px">{year}</div>'
+            f'{ACC}"><div style="font-family:Cinzel;font-weight:700;font-size:34px;width:120px">{year}</div>'
             f'<div style="font-size:42px;font-weight:800;width:250px">{price}</div>'
             f'<div style="font-size:21px;line-height:1.3;opacity:.9">{note}</div></div>')
 ladder = ('<div style="height:470px;display:flex;flex-direction:column;justify-content:space-between">'

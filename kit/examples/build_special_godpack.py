@@ -32,8 +32,8 @@ cover = page(glow_bg() + head() +
     f'<img class="card" src="{CARD}" style="position:absolute;right:90px;top:300px;width:470px;transform:rotate(6deg)">'
     '<div style="position:absolute;left:64px;top:300px;width:470px">'
     '<div class="hook" style="font-size:30px;font-weight:700;letter-spacing:3px;opacity:.8;margin:0">NEW IN NAUCTIS</div>'
-    '<div class="name" style="font-size:150px;line-height:1;color:#F14624;margin-top:16px">GOD</div>'
-    '<div class="name" style="font-size:150px;line-height:1">PACKS</div>'
+    '<div class="name" style="font-size:124px;line-height:1;color:#F14624;margin-top:16px">GOD</div>'
+    '<div class="name" style="font-size:124px;line-height:1">PACKS</div>'
     '<div class="hook" style="font-size:36px;margin-top:40px;line-height:1.35">A booster where every nonbasic card is a rare or mythic rare.</div></div>'
     f'<img src="{ICON}" style="position:absolute;left:64px;bottom:56px;width:150px">')
 
