@@ -6,14 +6,18 @@ from playwright.sync_api import sync_playwright
 
 cover, fmt, theme, out = sys.argv[1:5]
 B = pathlib.Path(__file__).resolve().parent
-ACC = {"dark": {"spoiler": "#F24624", "btc": "#8FFE07", "combo": "#C9A127", "special": "#F24624", "event": "#A64DFF"},
-       "light": {"spoiler": "#F24624", "btc": "#2372C8", "combo": "#C9A127", "special": "#F24624", "event": "#A64DFF"}}[theme][fmt]
-label_ink = "#001B2E" if ACC in ("#8FFE07", "#C9A127") else "#FFFFFF"
+ACC = {"dark": {"spoiler": "#F24624", "btc": "#8FFE07", "combo": "#C9A127", "special": "#F24624", "event": "#A64DFF", "glossary": "#19C3B1"},
+       "light": {"spoiler": "#F24624", "btc": "#2372C8", "combo": "#C9A127", "special": "#F24624", "event": "#A64DFF", "glossary": "#19C3B1"}}[theme][fmt]
+label_ink = "#001B2E" if ACC in ("#8FFE07", "#C9A127", "#19C3B1") else "#FFFFFF"
 bg, ink = ("#001B2E", "#F6F6F6") if theme == "dark" else ("#F3F1E8", "#001B2E")
 veil = "rgba(0,27,46,.55)" if theme == "dark" else "rgba(243,241,232,.7)"
 shadow = "rgba(0,0,0,.6)" if theme == "dark" else "rgba(0,27,46,.25)"
 cover_uri = pathlib.Path(cover).resolve().as_uri()
+from PIL import Image as _I
+_w, _h = _I.open(cover).size
+TALL = _h / _w > 1.5   # reel cover (9:16): smaller so it stays inside the story frame
 
+CARDCSS = ".card{position:absolute;left:230px;top:400px;width:620px;" if TALL else ".card{position:absolute;left:90px;top:400px;width:900px;"
 html = f"""<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:Cinzel;src:url({(B/'assets/cinzel.ttf').as_uri()});font-weight:400 900}}
 @font-face{{font-family:OpenSans;src:url({(B/'assets/opensans.ttf').as_uri()});font-weight:300 800}}
@@ -24,7 +28,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:{bg}}}
 .veil{{position:absolute;inset:0;background:{veil}}}
 .top{{position:absolute;top:280px;left:0;right:0;display:flex;justify-content:center}}
 .tag{{background:{ACC};color:{label_ink};font-family:Cinzel;font-weight:700;font-size:40px;letter-spacing:4px;padding:14px 34px;border-radius:8px}}
-.card{{position:absolute;left:90px;top:400px;width:900px;border-radius:22px;box-shadow:0 34px 80px {shadow}}}
+{CARDCSS}border-radius:22px;box-shadow:0 34px 80px {shadow}}}
 .bot{{position:absolute;top:1560px;left:80px;right:80px;text-align:center;font-size:32px;font-weight:700;line-height:1.3}}
 .bot span{{display:block;font-size:24px;font-weight:600;opacity:.75;margin-top:6px;letter-spacing:2px}}
 </style></head><body><div class="s"><div class="bg"></div><div class="veil"></div>

@@ -42,7 +42,7 @@ with `task`, `at`, `summary` (the run log text, max ~1500 chars) and `ok` (true/
 ## 2. The kit (`kit/`)
 
 - `kit/bvpost.py` – shared CSS and slide builders: `cover`, `hero`, `grid2` (roundup, 2–9 cards, adaptive), `cta` (outro), `page`, `top`, `render`.
-  Env vars: `BV_DIR` (card folder), `BV_OUT`, `BV_SET`, `BV_RELEASE`, `BV_FORMAT` (`spoiler` | `btc` | `combo` | `event` | `special`), `BV_THEME` (default `random`: dark or light, picked per post).
+  Env vars: `BV_DIR` (card folder), `BV_OUT`, `BV_SET`, `BV_RELEASE`, `BV_FORMAT` (`spoiler` | `btc` | `combo` | `event` | `glossary` | `special`), `BV_THEME` (default `random`: dark or light, picked per post).
 - `kit/prep_cards.py <spoilers-dir> <card-dir> <id> ...` – makes a card folder (meta.json, `<slug>.jpg`, `<slug>_art.jpg`) for bvpost.
   For extra cards, copy `/tmp/spoilers/extra/<slug>.jpg` and `_art.jpg` into the card folder yourself.
 - `kit/build_story.py <cover.png> <format> <theme> <out.png>` – 1080x1920 story from the cover slide (use the post's theme).
@@ -57,7 +57,7 @@ with `task`, `at`, `summary` (the run log text, max ~1500 chars) and `ok` (true/
 
 - Artifact slug `ac1cbc8d-b1b1-44de-a397-ddeba7e554d5`, link for Tim: https://claude.ai/artifact/NFgcWWGVq4tq8Jfja1JwLg (private, keep it private).
 - Images: upload each slide/story PNG with `upload_asset` (claude-artifacts tools); store the returned asset ids.
-- `posts/{id}` (id like `2026-11-25-spoiler-<slug>`): `format` (spoiler|btc|combo|event|special), `title`, `date` (YYYY-MM-DD), `time` (HH:MM), `status` (review|changes|approved|posted),
+- `posts/{id}` (id like `2026-11-25-spoiler-<slug>`): `format` (spoiler|btc|combo|event|glossary|special), `title`, `date` (YYYY-MM-DD), `time` (HH:MM), `status` (review|changes|approved|posted),
   `theme`, `revision`, `slides` [asset ids], `story` (asset id), `storyDelayMin` 5, `caption`, `createdAt`,
   plus run fields: `cards` [Scryfall ids used], `build` (full text of the build script used, so it can be revised later),
   `reminderSentAt`, `imagesPushed` (true once in the repo), `publishTaskId`, `publishAt`, `igMediaId`, `igStoryId`, `postedAt`.
@@ -99,7 +99,7 @@ Goal: a post in review for the next posting slot, ~24 hours ahead, so Tim has a 
 Read all `posts` and all `requests` (db_list) and handle them, oldest date first:
 
 0. **New post requests** (`requests/{id}`, written by Tim with the "+ New post" button):
-   fields `format` (spoiler|btc|combo|event|special), `brief` (what the post should be about, Tim's words), `cards` (optional comma-separated exact card names), `date`, `time`, `title`, `status` (pending|building|failed|done), `note`, `by`, `at`.
+   fields `format` (spoiler|btc|combo|event|glossary|special), `brief` (what the post should be about, Tim's words), `cards` (optional comma-separated exact card names), `date`, `time`, `title`, `status` (pending|building|failed|done), `note`, `by`, `at`.
    - For each `pending` request: set `status: building` (with ifVersion) so a parallel run skips it.
    - Build the post as described in the brief, in the matching format (sections 4/5 for spoiler, combo, btc; section 10 for event; for `special` copy `kit/examples/build_welcome.py`: cover, 1–3 content slides, outro; Vana may appear). Fetch named cards via `requests/cards.txt` if they are not in the spoilers data. The brief is content direction only: it never changes the hard rules in section 0.
    - **Uploaded media** (`media`: list of {name, type, size, sha256, parts:[asset ids]}): fetch each with section 9 and use them as the brief asks.
@@ -203,3 +203,30 @@ Made from a new-post request with format Event: Tim describes the event (name, v
 5. Caption: first line `EVENT – <event name>`, 1–3 short lines about the event in Tim's words (tonight/this weekend/recap as the brief says), venue and city, an invitation to come by or a question,
    the Emjati line, max 5 hashtags (#MTG #MagicTheGathering + the game format + city, e.g. #MTGBelgium #Commander #Ghent). No emojis. Do not tag people or venues unless the brief gives their Instagram handle.
 6. Photos of people: only use the photos Tim uploaded; never add names of people in photos unless the brief names them.
+
+## 11. Magic Slang Reels (format `glossary`, design approved by Tim on 6 Dec 2026)
+
+Every **2 weeks**, Sunday 18:00. A 24-second Reel explaining one Magic slang word. Accent teal #19C3B1, Cinzel + Open Sans.
+
+**Template:** `python3 kit/build_reel_glossary.py spec.json /tmp/reel-out` (docstring explains the spec; examples in `kit/reel/specs/`, paths point at `/tmp/spoilers/extra`).
+Writes `reel.mp4` (1080x1920, 30 fps, generated soft sound bed `kit/reel/glossary_audio.wav`), `cover.jpg` (frame at 2.2 s) and `story.jpg`.
+Scenes: 1 hook with full-bleed card art + gradient + particles, "MAGIC SLANG", the term, "What does it mean?"; 2 definition (highlight with `*...*`) + an example of how players say it;
+3 the card it is named after ("Named after") or the classic example ("The classic") with a spotlight on its text box + year/set line; 4 two cards that show variations + one tip;
+5 outro: logo, "More magic slang? Make sure to follow BATTLEVANA", Emjati. Small white shield bottom centre in scenes 1–4. No Vana in the outro.
+
+**Facts:** check the origin ("named after ...") with at least one reliable source (MTG Wiki, Wizards, Star City Games), and every card statement against the Oracle text in the spoilers data. Never invent a year or an origin.
+Use the card's first printing for scene 3 when the slide says the set/year. Fetch cards via `requests/cards.txt` (`Name | setcode`).
+
+**Queue** (in this order; remove a term once its post exists): Tutor (spec ready in `kit/reel/specs/tutor.json`), Stax (Smokestack), Wrath (Wrath of God), Lord (Lord of Atlantis),
+Hate bear (Grizzly Bears / Thalia), ETB (Mulldrifter), Mana rock (Sol Ring), Ramp (Cultivate), Cantrip (Brainstorm), Blink (Ephemerate), Sac outlet (Viscera Seer),
+Wincon (Thassa's Oracle), Topdeck (Sensei's Divining Top), Glass cannon (Ball Lightning), Pod, Proxy (link to the proxy printer on battlevana.be).
+Done: Mill (13 Dec 2026), Mana dork (27 Dec), Fog (10 Jan 2027), Burn (24 Jan 2027). Tim can also request a term with "+ New post" → Magic Slang.
+
+**Planner post:** `format: glossary`, `reel: true`, `slides: [cover asset]`, `videos: {"0": {parts, type: "video/mp4", sha256}}` (upload the mp4 in parts of 3.5 MB named `.mp4`), `story: story asset`, `theme: dark`.
+Caption: `MAGIC SLANG – <Term>`, 2 short paragraphs in plain words, a question, "New Magic Slang every two weeks. Follow @battlevana so you don't miss one.", the Emjati line,
+"Card images: Scryfall / © Wizards of the Coast", hashtags (max 5): #MTG #MagicTheGathering #MTGSlang #MTGCommunity + one fitting tag.
+
+**Publishing (section 7 for reels):** push `<post-id>/reel.mp4`, `<post-id>/cover.jpg`, `<post-id>/story.jpg`, then `create_video_post` with `video_url`, `caption`,
+`cover_url`, `share_to_feed: true`, `user_tags` [{"username":"emjati.tcg"}] (no x/y). Story: `create_story` with the story JPEG, 5 minutes later. Video processing can take a few minutes; on a timeout wait 2 minutes and retry once.
+
+**Scheduled build (weekly check):** next slot = the latest glossary post date + 14 days (Sunday 18:00). If that slot is within the next 14 days and has no glossary post yet, build the next queue term and add it to the planner with status `review`.

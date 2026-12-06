@@ -1,0 +1,8 @@
+{"term":"MILL","pos":"VERB / NOUN","art":"/tmp/spoilers/extra/millstone-atq_art.jpg","art_pos":"center 45%",
+ "definition":"Putting cards from the top of a library into the *graveyard.*",
+ "note":"\"Mill them out\" = empty their library. A player who has to draw from an empty library loses.",
+ "s3_kicker":"Named after","s3_title":"MILLSTONE","s3_card":"/tmp/spoilers/extra/millstone-atq.jpg",
+ "s3_meta":"<b>Antiquities, 1994.</b> Since Core Set 2021, mill is an official keyword on cards.",
+ "s4_head":["TWO SIDES","OF MILL"],
+ "s4_cards":[["/tmp/spoilers/extra/glimpse-the-unthinkable.jpg","Glimpse the Unthinkable","MILL YOUR OPPONENT"],["/tmp/spoilers/extra/stitchers-supplier.jpg","Stitcher's Supplier","MILL YOURSELF"]],
+ "s4_tip":"Milling yourself fills your graveyard for flashback and reanimation."}

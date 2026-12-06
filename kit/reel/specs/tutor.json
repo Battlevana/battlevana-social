@@ -1,0 +1,8 @@
+{"term":"TUTOR","pos":"NOUN / VERB","art":"/tmp/spoilers/extra/demonic-tutor-lea_art.jpg","art_pos":"center 40%",
+ "definition":"A card that *searches your library* for another card.",
+ "note":"\"I tutored for my combo piece\" = I searched my deck for it.",
+ "s3_kicker":"Named after","s3_title":"DEMONIC TUTOR","s3_card":"/tmp/spoilers/extra/demonic-tutor-lea.jpg",
+ "s3_meta":"<b>Alpha, 1993.</b> Two mana, any card, straight to your hand.",
+ "s4_head":["NOT EVERY TUTOR","WORKS THE SAME"],
+ "s4_cards":[["/tmp/spoilers/extra/demonic-tutor-lea.jpg","Demonic Tutor","INTO YOUR HAND"],["/tmp/spoilers/extra/vampiric-tutor.jpg","Vampiric Tutor","ON TOP OF YOUR DECK"]],
+ "s4_tip":"Read where the card goes: hand, top of your library or the battlefield."}

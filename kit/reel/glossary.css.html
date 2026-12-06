@@ -1,0 +1,77 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Cinzel;src:url(ASSETS/cinzel.ttf);font-weight:400 900}@font-face{font-family:OS;src:url(ASSETS/opensans.ttf);font-weight:300 800}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#001B2E;font-family:OS;color:#F6F6F6}
+:root{--a:#19C3B1}
+.bg{position:absolute;inset:-200px;background:radial-gradient(circle at 30% 30%,rgba(25,195,177,.22),transparent 45%),radial-gradient(circle at 75% 70%,rgba(241,70,36,.14),transparent 45%);animation:drift 24s linear both}
+@keyframes drift{from{transform:translate(0,0) rotate(0)}to{transform:translate(120px,-160px) rotate(8deg)}}
+.prog{position:absolute;top:0;left:0;height:8px;background:var(--a);animation:prog 24s linear both}
+@keyframes prog{from{width:0}to{width:100%}}
+.sc{position:absolute;inset:0}
+/* generic */
+@keyframes in-up{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+@keyframes in-left{from{opacity:0;transform:translateX(-80px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes out{to{opacity:0;transform:translateY(-40px)}}
+@keyframes fadeout{to{opacity:0}}
+.tag{display:inline-block;background:var(--a);color:#001B2E;font-family:Cinzel;font-weight:700;font-size:44px;letter-spacing:3px;padding:14px 30px;border-radius:10px}
+/* scene 1 */
+#s1 .art{position:absolute;left:-80px;right:-80px;top:-60px;height:1240px;background:url(ARTBIG) center 40%/cover;animation:kb 3.4s cubic-bezier(.2,.6,.3,1) both;filter:blur(1.4px) saturate(1.2) contrast(1.08)}
+@keyframes kb{from{transform:scale(1.12) translateY(20px)}to{transform:scale(1) translateY(0)}}
+#s1 .shade{position:absolute;inset:0;background:
+ radial-gradient(ellipse 60% 35% at 50% 38%, rgba(25,195,177,.0), rgba(0,27,46,0) 60%),
+ linear-gradient(180deg, #001B2E 0%, rgba(0,27,46,.35) 9%, rgba(0,27,46,0) 18%, rgba(0,27,46,0) 33%, rgba(0,27,46,.45) 44%, rgba(0,27,46,.85) 53%, #001B2E 60%)}
+#s1 .tint{position:absolute;inset:0;background:radial-gradient(circle at 70% 30%, rgba(25,195,177,.28), transparent 45%),radial-gradient(circle at 20% 55%, rgba(166,77,255,.22), transparent 40%);mix-blend-mode:screen;animation:pulse 3.4s ease-in-out both}
+@keyframes pulse{0%{opacity:0}40%{opacity:1}100%{opacity:.7}}
+#s1 .sweep{position:absolute;top:-200px;left:-600px;width:400px;height:1500px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:rotate(18deg);animation:sweep 1.6s ease-in-out .9s both}
+@keyframes sweep{from{left:-600px;opacity:0}20%{opacity:1}to{left:1300px;opacity:0}}
+.pt{position:absolute;border-radius:50%;background:#bff7ef;box-shadow:0 0 12px 4px rgba(25,195,177,.8);animation:float linear both}
+@keyframes float{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-520px) scale(1.1);opacity:0}}
+
+#s1{animation:fadeout .4s ease 2.8s both}
+#s1 .tag{position:absolute;left:90px;top:1220px;animation:in-left .5s cubic-bezier(.2,.8,.2,1) .2s both}
+#s1 .big{position:absolute;left:80px;top:1340px;font-family:Cinzel;font-weight:700;font-size:230px;line-height:1;display:flex}
+#s1 .big span{display:inline-block;text-shadow:0 0 40px rgba(25,195,177,.55),0 6px 30px rgba(0,0,0,.6);animation:pop .45s cubic-bezier(.2,.8,.2,1) both}
+#s1 .q{position:absolute;left:90px;top:1580px;font-size:54px;font-weight:700;animation:in-up .5s ease 1.4s both}
+#s1 .q b{color:var(--a)}
+/* scene 2 */
+#s2{animation:fadeout .4s ease 8.2s both}
+#s2 .head{position:absolute;left:90px;top:330px;font-family:Cinzel;font-weight:700;font-size:110px;animation:in-up .5s ease 3.1s both}
+#s2 .head small{display:block;font-family:OS;font-size:30px;font-weight:700;letter-spacing:6px;color:var(--a);margin-bottom:10px}
+#s2 .def{position:absolute;left:90px;right:150px;top:640px;font-size:76px;font-weight:800;line-height:1.18}
+#s2 .def span{display:inline-block;margin-right:18px;animation:in-up .35s ease both}
+#s2 .def .hl{color:#001B2E;background:var(--a);padding:0 12px;border-radius:8px}
+#s2 .note{position:absolute;left:90px;right:150px;top:1180px;font-size:40px;line-height:1.35;color:#cfd6dd;animation:in-up .5s ease 6.2s both}
+/* scene 3 */
+#s3{animation:fadeout .4s ease 14.6s both}
+#s3 .head{position:absolute;left:90px;top:290px;font-size:46px;font-weight:700;animation:in-up .5s ease 8.6s both}
+#s3 .head b{display:block;font-family:Cinzel;font-weight:700;font-size:96px;margin-top:6px}
+#s3 .card{position:absolute;left:230px;top:520px;width:620px;border-radius:30px;box-shadow:0 40px 90px rgba(0,0,0,.6);animation:card 1s cubic-bezier(.2,.8,.2,1) 9.1s both}
+@keyframes card{from{opacity:0;transform:translateY(500px) rotate(12deg)}to{opacity:1;transform:rotate(-3deg)}}
+#s3 .box{position:absolute;left:262px;top:1065px;width:570px;height:250px;border:6px solid var(--a);border-radius:14px;transform:rotate(-3deg);box-shadow:0 0 0 2000px rgba(0,27,46,.35);animation:boxin .4s ease 11.2s both}
+@keyframes boxin{from{opacity:0;transform:rotate(-3deg) scale(1.2)}to{opacity:1;transform:rotate(-3deg) scale(1)}}
+#s3 .meta{position:absolute;left:90px;right:150px;top:1440px;font-size:38px;font-weight:600;color:#cfd6dd;animation:in-up .5s ease 11.8s both}
+#s3 .meta b{color:#fff}
+/* scene 4 */
+#s4{animation:fadeout .4s ease 19.3s both}
+#s4 .head{position:absolute;left:90px;top:300px;font-family:Cinzel;font-weight:700;font-size:80px;line-height:1.05;animation:in-up .5s ease 15s both}
+#s4 .head em{font-style:normal;color:var(--a)}
+#s4 .c{position:absolute;top:620px;width:420px;text-align:center;animation:in-up .6s cubic-bezier(.2,.8,.2,1) both}
+#s4 .c img{width:420px;border-radius:20px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+#s4 .c div{margin-top:28px;font-size:34px;font-weight:700}
+#s4 .c div span{display:block;color:var(--a);font-size:24px;letter-spacing:2px;margin-top:6px}
+#s4 .c1{left:90px;animation-delay:15.5s}#s4 .c2{left:560px;animation-delay:16.1s}
+#s4 .tip{position:absolute;left:90px;right:150px;top:1390px;font-size:40px;line-height:1.35;color:#cfd6dd;animation:in-up .5s ease 17.2s both}
+/* scene 5 */
+#s5 .logo{position:absolute;left:50%;top:420px;width:260px;margin-left:-130px;animation:pop .6s ease 19.7s both}
+#s5 .t{position:absolute;left:90px;right:90px;top:780px;text-align:center;font-family:Cinzel;font-weight:700;font-size:68px;line-height:1.1;animation:in-up .5s ease 20.2s both}
+#s5 .t em{display:block;font-style:normal;color:var(--a);font-size:84px;margin-top:6px}
+#s5 .t small{display:block;font-family:OS;font-weight:700;font-size:34px;letter-spacing:0;margin-top:26px;color:#cfd6dd}
+#s5 .p{position:absolute;left:90px;right:90px;top:1110px;text-align:center;animation:in-up .5s ease 20.9s both}
+#s5 .p div{font-size:34px;font-weight:700}#s5 .p small{display:block;font-size:26px;opacity:.8;margin-top:6px}
+#s5 .p img{width:460px;margin-top:26px;filter:brightness(0) invert(1)}
+#s5 .p span{display:block;margin-top:14px;font-weight:800;letter-spacing:4px;color:var(--a);font-size:24px}
+#s5 .v{position:absolute;right:150px;top:1230px;width:220px;animation:in-up .6s ease 21.4s both}
+.shield{position:absolute;left:50%;bottom:70px;width:64px;margin-left:-32px;opacity:.9;animation:shieldout .4s ease 19.3s both}
+@keyframes shieldout{to{opacity:0}}
+</style>
