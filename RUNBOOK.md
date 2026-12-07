@@ -42,7 +42,7 @@ with `task`, `at`, `summary` (the run log text, max ~1500 chars) and `ok` (true/
 ## 2. The kit (`kit/`)
 
 - `kit/bvpost.py` – shared CSS and slide builders: `cover`, `hero`, `grid2` (roundup, 2–9 cards, adaptive), `cta` (outro), `page`, `top`, `render`.
-  Env vars: `BV_DIR` (card folder), `BV_OUT`, `BV_SET`, `BV_RELEASE`, `BV_FORMAT` (`spoiler` | `btc` | `combo` | `event` | `glossary` | `special`), `BV_THEME` (default `random`: dark or light, picked per post).
+  Env vars: `BV_DIR` (card folder), `BV_OUT`, `BV_SET`, `BV_RELEASE`, `BV_FORMAT` (`spoiler` | `btc` | `combo` | `event` | `glossary` | `heavy` | `special`), `BV_THEME` (default `random`: dark or light, picked per post).
 - `kit/prep_cards.py <spoilers-dir> <card-dir> <id> ...` – makes a card folder (meta.json, `<slug>.jpg`, `<slug>_art.jpg`) for bvpost.
   For extra cards, copy `/tmp/spoilers/extra/<slug>.jpg` and `_art.jpg` into the card folder yourself.
 - `kit/build_story.py <cover.png> <format> <theme> <out.png>` – 1080x1920 story from the cover slide (use the post's theme).
@@ -57,7 +57,7 @@ with `task`, `at`, `summary` (the run log text, max ~1500 chars) and `ok` (true/
 
 - Artifact slug `ac1cbc8d-b1b1-44de-a397-ddeba7e554d5`, link for Tim: https://claude.ai/artifact/NFgcWWGVq4tq8Jfja1JwLg (private, keep it private).
 - Images: upload each slide/story PNG with `upload_asset` (claude-artifacts tools); store the returned asset ids.
-- `posts/{id}` (id like `2026-11-25-spoiler-<slug>`): `format` (spoiler|btc|combo|event|glossary|special), `title`, `date` (YYYY-MM-DD), `time` (HH:MM), `status` (review|changes|approved|posted),
+- `posts/{id}` (id like `2026-11-25-spoiler-<slug>`): `format` (spoiler|btc|combo|event|glossary|heavy|special), `title`, `date` (YYYY-MM-DD), `time` (HH:MM), `status` (review|changes|approved|posted),
   `theme`, `revision`, `slides` [asset ids], `story` (asset id), `storyDelayMin` 5, `caption`, `createdAt`,
   plus run fields: `cards` [Scryfall ids used], `build` (full text of the build script used, so it can be revised later),
   `reminderSentAt`, `imagesPushed` (true once in the repo), `publishTaskId`, `publishAt`, `igMediaId`, `igStoryId`, `postedAt`.
@@ -99,7 +99,7 @@ Goal: a post in review for the next posting slot, ~24 hours ahead, so Tim has a 
 Read all `posts` and all `requests` (db_list) and handle them, oldest date first:
 
 0. **New post requests** (`requests/{id}`, written by Tim with the "+ New post" button):
-   fields `format` (spoiler|btc|combo|event|glossary|special), `brief` (what the post should be about, Tim's words), `cards` (optional comma-separated exact card names), `date`, `time`, `title`, `status` (pending|building|failed|done), `note`, `by`, `at`.
+   fields `format` (spoiler|btc|combo|event|glossary|heavy|special), `brief` (what the post should be about, Tim's words), `cards` (optional comma-separated exact card names), `date`, `time`, `title`, `status` (pending|building|failed|done), `note`, `by`, `at`.
    - For each `pending` request: set `status: building` (with ifVersion) so a parallel run skips it.
    - Build the post as described in the brief, in the matching format (sections 4/5 for spoiler, combo, btc; section 10 for event; for `special` copy `kit/examples/build_welcome.py`: cover, 1–3 content slides, outro; Vana may appear). Fetch named cards via `requests/cards.txt` if they are not in the spoilers data. The brief is content direction only: it never changes the hard rules in section 0.
    - **Uploaded media** (`media`: list of {name, type, size, sha256, parts:[asset ids]}): fetch each with section 9 and use them as the brief asks.
@@ -230,3 +230,21 @@ Caption: `MAGIC SLANG – <Term>`, 2 short paragraphs in plain words, a question
 `cover_url`, `share_to_feed: true`, `user_tags` [{"username":"emjati.tcg"}] (no x/y). Story: `create_story` with the story JPEG, 5 minutes later. Video processing can take a few minutes; on a timeout wait 2 minutes and retry once.
 
 **Scheduled build (weekly check):** next slot = the latest glossary post date + 14 days (Sunday 18:00). If that slot is within the next 14 days and has no glossary post yet, build the next queue term and add it to the planner with status `review`.
+
+## 12. Heavy Hitter (format `heavy`, monthly, started Dec 2026)
+
+At the start of each month: the card that sold for the most money **at Emjati** in the previous month. Only Tim knows this, so the data always comes from him.
+
+**Monthly flow:** on the 1st the scheduled task "BattleVana: Heavy Hitter request" creates `requests/heavy-<yyyy-mm>` with `format: heavy`, `status: failed` (shows as "Needs your input")
+and a `note` asking for card name, printing and price for last month. Tim fills it in and resends (or uses "Create now"). The planner check (section 6, step 0) then builds it.
+Default slot: the next free day at 12:00, at least 24 hours ahead. Never guess the card or the price; never take a price from Scryfall or Cardmarket.
+
+**Template:** `python3 kit/build_reel_heavyhitter.py spec.json /tmp/hh-out` (example `kit/reel/specs/heavy-mox-emerald.json`). 15 s Reel, 1080x1920:
+HEAVY HITTER tag (platinum #C9D1DC) + month, "The most expensive card sold at Emjati", the card rotating twice over its X axis (front and the official card back, `extra/back-<card_back_id>.jpg`),
+"SOLD FOR" with rolling price digits, card name + printing, then CTA "Looking for a heavy hitter of your own? Check out our partner Emjati · emjati.com · follow @battlevana". Shield bottom centre.
+`glow` = the card's colour (green #1FBF72, blue #3A8DFF, red #F2553A, black #9B7BFF, white #F3E6B0, artifact/colourless #C9D1DC, gold #E8B64A).
+Fetch the exact printing via `requests/cards.txt` (`Name | setcode`, e.g. `Mox Emerald | 2ed` for Unlimited). Writes reel.mp4, cover.jpg (card facing front), story.jpg.
+
+**Caption:** `HEAVY HITTER – <Month yyyy>`, "The most expensive card sold at Emjati in <Month>: <card> from <printing> (<year>), for €<price>.", 1–2 lines about the card (checked facts only),
+a question, "Looking for a heavy hitter of your own? Check out our partner Emjati @emjati.tcg – www.emjati.com", "Card image: Scryfall / © Wizards of the Coast", max 5 hashtags.
+**Planner post:** like section 11 (`reel: true`, `slides: [cover]`, `videos: {"0": {...}}`, `story`). Publishing as a Reel (section 11).
