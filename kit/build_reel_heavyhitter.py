@@ -1,7 +1,7 @@
 """Heavy Hitter Reel: the most expensive card sold at Emjati last month (monthly, start of the month).
 Usage: python3 kit/build_reel_heavyhitter.py <spec.json> <out-dir>
 
-15 s, 1080x1920, 30 fps. The card rotates over its X axis (front and official card back), the price rolls in,
+15 s, 1080x1920, 30 fps. The card rotates over its Y axis (front and official card back), the price rolls in,
 then the CTA. Accent platinum #C9D1DC; a glow colour per card (e.g. emerald for Mox Emerald).
 spec.json:
 {
@@ -55,15 +55,15 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#001B2E;font-fa
 .tag{{position:absolute;left:90px;top:262px;background:var(--a);color:#001B2E;font-family:Cinzel;font-weight:700;font-size:42px;letter-spacing:3px;padding:12px 28px;border-radius:10px;animation:in-left .5s cubic-bezier(.2,.8,.2,1) .2s both}}
 .month{{position:absolute;right:90px;top:280px;font-weight:800;letter-spacing:5px;font-size:28px;color:var(--a);animation:fadein .6s ease .5s both}}
 .sub{{position:absolute;left:90px;right:90px;top:356px;font-size:32px;font-weight:600;color:#cfd6dd;animation:in-up .5s ease .7s both}}
-.stage{{position:absolute;left:0;right:0;top:440px;height:880px;perspective:2200px;perspective-origin:50% 45%;animation:fadein .6s ease .1s both}}
+.stage{{position:absolute;left:0;right:0;top:440px;height:880px;perspective:2200px;perspective-origin:50% 50%;animation:fadein .6s ease .1s both}}
 .wrap{{position:absolute;left:0;right:0;top:0;height:880px;transform-style:preserve-3d;animation:drop .9s cubic-bezier(.2,.8,.2,1) .1s both}}
 .card{{position:absolute;left:50%;top:0;width:610px;height:852px;margin-left:-305px;transform-style:preserve-3d;
   animation:spin 9.4s cubic-bezier(.45,0,.55,1) 1.0s both}}
 @keyframes drop{{from{{transform:translateY(-140px)}}to{{transform:none}}}}
-@keyframes spin{{0%{{transform:rotateX(0deg)}}100%{{transform:rotateX(720deg)}}}}
+@keyframes spin{{0%{{transform:rotateY(0deg)}}100%{{transform:rotateY(720deg)}}}}
 .face{{position:absolute;inset:0;border-radius:30px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 70px color-mix(in srgb, var(--g) 55%, transparent)}}
 .face img{{width:100%;height:100%;display:block}}
-.back{{transform:rotateX(180deg)}}
+.back{{transform:rotateY(180deg)}}
 .sheen{{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 48%,transparent 60%);background-size:250% 100%;animation:sheen 3s ease-in-out 1s infinite}}
 @keyframes sheen{{from{{background-position:120% 0}}to{{background-position:-120% 0}}}}
 .floor{{position:absolute;left:50%;top:1300px;width:560px;height:60px;margin-left:-280px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);animation:fadein 1s ease .6s both}}
