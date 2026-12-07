@@ -110,6 +110,12 @@ for line in (req.read_text().splitlines() if req.exists() else []):
         if u:
             b = get(u, raw=True)
             if b: (OUT / "extra" / f"{slug}{suffix}.jpg").write_bytes(b)
+    back = c.get("card_back_id")
+    if back and not (OUT / "extra" / f"back-{back}.jpg").exists():
+        b = get(f"https://backs.scryfall.io/large/{back[0]}/{back[1]}/{back}.jpg", raw=True)
+        if b: (OUT / "extra" / f"back-{back}.jpg").write_bytes(b)
+    rec["card_back_id"] = back
+    json.dump(rec, open(OUT / "extra" / f"{slug}.json", "w"), ensure_ascii=False, indent=1)
     print("extra:", slug)
 
 json.dump({"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "count": len(out), "cards": out},
