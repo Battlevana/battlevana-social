@@ -239,7 +239,7 @@ At the start of each month: the card that sold for the most money **at Emjati** 
 and a `note` asking for card name, printing and price for last month. Tim fills it in and resends (or uses "Create now"). The planner check (section 6, step 0) then builds it.
 Default slot: the next free day at 12:00, at least 24 hours ahead. Never guess the card or the price; never take a price from Scryfall or Cardmarket.
 
-**Template:** `python3 kit/build_reel_heavyhitter.py spec.json /tmp/hh-out` (example `kit/reel/specs/heavy-mox-emerald.json`). 15 s Reel, 1080x1920:
+**Template:** `python3 kit/build_reel_heavyhitter.py spec.json /tmp/hh-out` (example `kit/reel/specs/heavy-mox-emerald.json`). 18 s Reel, 1080x1920 (two slow turns over 13 s):
 HEAVY HITTER tag (platinum #C9D1DC) + month, "The most expensive card sold at Emjati", the card rotating twice over its Y axis (front and the official card back, `extra/back-<card_back_id>.jpg`),
 "SOLD FOR" with rolling price digits, card name + printing, then CTA "Looking for a heavy hitter of your own? Check out our partner Emjati · emjati.com · follow @battlevana". Shield bottom centre.
 `glow` = the card's colour (green #1FBF72, blue #3A8DFF, red #F2553A, black #9B7BFF, white #F3E6B0, artifact/colourless #C9D1DC, gold #E8B64A).

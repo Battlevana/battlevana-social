@@ -1,7 +1,7 @@
 """Heavy Hitter Reel: the most expensive card sold at Emjati last month (monthly, start of the month).
 Usage: python3 kit/build_reel_heavyhitter.py <spec.json> <out-dir>
 
-15 s, 1080x1920, 30 fps. The card rotates over its Y axis (front and official card back), the price rolls in,
+18 s, 1080x1920, 30 fps. The card rotates over its Y axis (front and official card back), the price rolls in,
 then the CTA. Accent platinum #C9D1DC; a glow colour per card (e.g. emerald for Mox Emerald).
 spec.json:
 {
@@ -12,7 +12,7 @@ spec.json:
   "price": "€3,699",                       # exactly as Tim gave it, formatted €1,234
   "glow": "#1FBF72"                        # colour of the card (green, blue, red, ...); optional
 }
-Writes reel.mp4, cover.jpg (frame at 5.7 s, card facing front), story.jpg, frames/."""
+Writes reel.mp4, cover.jpg (frame at 7.5 s, card facing front), story.jpg, frames/."""
 import sys, json, html, pathlib, shutil, subprocess
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -20,7 +20,7 @@ from playwright.sync_api import sync_playwright
 K = pathlib.Path(__file__).resolve().parent
 spec = json.load(open(sys.argv[1])); out = pathlib.Path(sys.argv[2]).resolve(); out.mkdir(parents=True, exist_ok=True)
 e = html.escape
-FPS, DUR = 30, 15.0
+FPS, DUR = 30, 18.0
 A = K / "assets"
 glow = spec.get("glow", "#C9D1DC")
 uri = lambda p: pathlib.Path(p).resolve().as_uri()
@@ -44,7 +44,7 @@ page = f"""<!doctype html><html><head><meta charset="utf-8"><style>
 html,body{{width:1080px;height:1920px;overflow:hidden;background:#001B2E;font-family:OS;color:#F6F6F6}}
 :root{{--a:#C9D1DC;--g:{glow}}}
 .bg{{position:absolute;inset:0;background:radial-gradient(ellipse 70% 42% at 50% 38%, color-mix(in srgb, var(--g) 38%, transparent), transparent 70%),
-  radial-gradient(ellipse 50% 30% at 50% 0%, rgba(255,255,255,.10), transparent 70%), #001B2E;animation:bgpulse 15s ease-in-out both}}
+  radial-gradient(ellipse 50% 30% at 50% 0%, rgba(255,255,255,.10), transparent 70%), #001B2E;animation:bgpulse 18s ease-in-out both}}
 @keyframes bgpulse{{0%{{opacity:.0}}8%{{opacity:1}}50%{{opacity:.85}}100%{{opacity:1}}}}
 .beam{{position:absolute;left:50%;top:-200px;width:900px;height:1500px;margin-left:-450px;background:linear-gradient(180deg,rgba(255,255,255,.10),transparent 75%);
   clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);animation:fadein 1.2s ease .2s both}}
@@ -58,7 +58,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#001B2E;font-fa
 .stage{{position:absolute;left:0;right:0;top:440px;height:880px;perspective:2200px;perspective-origin:50% 50%;animation:fadein .6s ease .1s both}}
 .wrap{{position:absolute;left:0;right:0;top:0;height:880px;transform-style:preserve-3d;animation:drop .9s cubic-bezier(.2,.8,.2,1) .1s both}}
 .card{{position:absolute;left:50%;top:0;width:610px;height:852px;margin-left:-305px;transform-style:preserve-3d;
-  animation:spin 9.4s cubic-bezier(.45,0,.55,1) 1.0s both}}
+  animation:spin 13s cubic-bezier(.45,0,.55,1) 1.0s both}}
 @keyframes drop{{from{{transform:translateY(-140px)}}to{{transform:none}}}}
 @keyframes spin{{0%{{transform:rotateY(0deg)}}100%{{transform:rotateY(720deg)}}}}
 .face{{position:absolute;inset:0;border-radius:30px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 70px color-mix(in srgb, var(--g) 55%, transparent)}}
@@ -67,7 +67,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#001B2E;font-fa
 .sheen{{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 48%,transparent 60%);background-size:250% 100%;animation:sheen 3s ease-in-out 1s infinite}}
 @keyframes sheen{{from{{background-position:120% 0}}to{{background-position:-120% 0}}}}
 .floor{{position:absolute;left:50%;top:1300px;width:560px;height:60px;margin-left:-280px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);animation:fadein 1s ease .6s both}}
-.price{{position:absolute;left:0;right:0;top:1350px;text-align:center;animation:out .4s ease 11.2s both}}
+.price{{position:absolute;left:0;right:0;top:1350px;text-align:center;animation:out .4s ease 14.6s both}}
 .price small{{display:block;font-size:30px;font-weight:800;letter-spacing:8px;color:var(--a);animation:fadein .4s ease 2.7s both}}
 .num{{display:inline-flex;align-items:flex-start;height:{DH}px;overflow:hidden;font-family:Cinzel;font-weight:700;font-size:{int(DH*0.92)}px;line-height:{DH}px;margin-top:14px;
   text-shadow:0 0 40px color-mix(in srgb, var(--g) 60%, transparent);animation:fadein .3s ease 2.9s both}}
@@ -78,7 +78,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#001B2E;font-fa
 .st{{display:inline-block}}
 .nm{{font-family:Cinzel;font-weight:700;font-size:60px;margin-top:22px;animation:in-up .5s ease 4.6s both}}
 .ed{{font-size:28px;color:#cfd6dd;margin-top:6px;animation:in-up .5s ease 4.9s both}}
-.cta{{position:absolute;left:90px;right:90px;top:1350px;text-align:center;animation:in-up .5s ease 11.6s both}}
+.cta{{position:absolute;left:90px;right:90px;top:1350px;text-align:center;animation:in-up .5s ease 15.0s both}}
 .cta .q{{font-family:Cinzel;font-weight:700;font-size:50px;line-height:1.15}}
 .cta .p{{font-size:30px;font-weight:700;margin-top:18px}}
 .cta img{{width:380px;margin-top:16px;filter:brightness(0) invert(1)}}
@@ -115,17 +115,17 @@ if only: sys.exit(0)
 
 audio = out / "audio.wav"
 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i",
-  "aevalsrc='0.05*sin(2*PI*98*t)*(0.6+0.4*sin(2*PI*0.3*t))+0.03*sin(2*PI*146.8*t)+0.025*sin(2*PI*196*t)*(0.5+0.5*sin(2*PI*0.4*t))':s=44100:d=15",
+  "aevalsrc='0.05*sin(2*PI*98*t)*(0.6+0.4*sin(2*PI*0.3*t))+0.03*sin(2*PI*146.8*t)+0.025*sin(2*PI*196*t)*(0.5+0.5*sin(2*PI*0.4*t))':s=44100:d=18",
   "-f", "lavfi", "-i", "anoisesrc=d=0.7:c=pink:a=0.5",
   "-f", "lavfi", "-i", "aevalsrc='0.35*(sin(2*PI*1318*t)+0.6*sin(2*PI*1975*t))*exp(-5*t)':s=44100:d=1.2",
-  "-filter_complex", "[0]lowpass=f=900,afade=t=in:d=1,afade=t=out:st=13.5:d=1.5[pad];"
-  "[1]bandpass=f=1100:w=900,afade=t=in:d=0.3,afade=t=out:st=0.3:d=0.4,volume=0.5,asplit=2[w1][w2];[w1]adelay=100|100[a1];[w2]adelay=11100|11100[a2];"
+  "-filter_complex", "[0]lowpass=f=900,afade=t=in:d=1,afade=t=out:st=16.5:d=1.5[pad];"
+  "[1]bandpass=f=1100:w=900,afade=t=in:d=0.3,afade=t=out:st=0.3:d=0.4,volume=0.5,asplit=2[w1][w2];[w1]adelay=100|100[a1];[w2]adelay=14500|14500[a2];"
   "[2]asplit=2[c1][c2];[c1]adelay=3600|3600[b1];[c2]adelay=4400|4400,volume=0.6[b2];"
-  "[pad][a1][a2][b1][b2]amix=inputs=5:normalize=0,alimiter=limit=0.8[o]", "-map", "[o]", "-t", "15", str(audio)], check=True)
+  "[pad][a1][a2][b1][b2]amix=inputs=5:normalize=0,alimiter=limit=0.8[o]", "-map", "[o]", "-t", "18", str(audio)], check=True)
 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(FPS), "-i", str(frames / "f%05d.jpg"), "-i", str(audio),
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
                 "-movflags", "+faststart", "-shortest", str(out / "reel.mp4")], check=True)
-shutil.copy(frames / "f00171.jpg", out / "cover.jpg")
+shutil.copy(frames / "f00225.jpg", out / "cover.jpg")
 subprocess.run([sys.executable, str(K / "build_story.py"), str(out / "cover.jpg"), "heavy", "dark", str(out / "story.png")], check=True)
 Image.open(out / "story.png").convert("RGB").save(out / "story.jpg", quality=90)
 print("done", out)
