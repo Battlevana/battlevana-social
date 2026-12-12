@@ -18,3 +18,4 @@ Lightning Bolt | lea
 Fireblast
 Lava Spike
 Mox Emerald | 2ed
+Mox Diamond | sth
