@@ -87,7 +87,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#001B2E;font-fa
 </style></head><body>
 <div class="bg"></div><div class="beam"></div>
 <span class="tag">HEAVY HITTER</span><span class="month">{e(spec["month"])}</span>
-<div class="sub">The most expensive card sold at Emjati</div>
+<div class="sub">{e(spec.get("sub", "The most expensive card sold at Emjati"))}</div>
 <div class="stage"><div class="wrap"><div class="card"><div class="face front"><img src="{uri(spec['front'])}"><div class="sheen"></div></div>
 <div class="face back"><img src="{uri(spec['back'])}"></div></div></div></div>
 <div class="floor"></div>
