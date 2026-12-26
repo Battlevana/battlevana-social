@@ -61,7 +61,7 @@ feed = page(glow_bg() + head() +
       f'<div style="background:{c};color:{tc};font-family:Cinzel;font-weight:700;font-size:30px;letter-spacing:3px;padding:12px 20px 8px;border-radius:6px;flex-shrink:0">{t}</div>'
       f'<div style="font-size:32px;line-height:1.35">{d}</div></div>'
       for t, c, tc, d in [
-        ("NEW SPOILERS", "#F24624", "#fff", "The newest cards, the moment they are revealed."),
+        ("NEW SPOILERS", "#EF4825", "#fff", "The newest cards, the moment they are revealed."),
         ("BEHIND THE CARD", "#8FFE07", "#001B2E", "The real stories behind famous Magic cards."),
         ("NEW COMBO", "#C9A127", "#001B2E", "Fresh combos with brand new cards."),
       ]) + '</div></div>'

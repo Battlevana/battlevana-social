@@ -1,4 +1,4 @@
-"""Special post with photos (copy of build_event.py: format special, tag EXHIBITION, accent #F24624). Based on: Event post ("Live tonight" style, chosen by Tim on 4 Dec 2026).
+"""Special post with photos (copy of build_event.py: format special, tag EXHIBITION, accent #EF4825). Based on: Event post ("Live tonight" style, chosen by Tim on 4 Dec 2026).
 Usage: python3 kit/build_event.py <spec.json> <out-dir>
 spec.json:
 {
