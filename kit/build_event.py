@@ -38,11 +38,11 @@ STYLE = """<style>
 .ph{position:absolute;inset:0;background-size:cover}
 .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,27,46,.55) 0%,rgba(0,27,46,0) 26%,rgba(0,27,46,.12) 50%,rgba(0,27,46,.96) 80%)}
 .sh2{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,27,46,.5) 0%,rgba(0,27,46,0) 20%,rgba(0,27,46,0) 75%,rgba(0,27,46,.85) 100%)}
-.etag{position:absolute;top:64px;left:64px;background:#F14624;color:#fff;font-family:Cinzel;font-weight:700;font-size:40px;letter-spacing:2px;padding:10px 24px;border-radius:8px}
+.etag{position:absolute;top:64px;left:64px;background:#EF4825;color:#fff;font-family:Cinzel;font-weight:700;font-size:40px;letter-spacing:2px;padding:10px 24px;border-radius:8px}
 .eh1{position:absolute;left:64px;right:240px;bottom:260px;font-family:Cinzel;font-weight:700;font-size:SIZEpx;line-height:1.02}
-.eh1 em{display:block;font-style:normal;color:#F14624;font-size:SUBpx;margin-top:10px}
+.eh1 em{display:block;font-style:normal;color:#EF4825;font-size:SUBpx;margin-top:10px}
 .ebar{position:absolute;left:64px;right:64px;bottom:96px;display:flex;gap:16px}
-.ebar div{flex:1;border-top:3px solid #F14624;padding-top:16px;font-size:22px;color:#cfd6dd}
+.ebar div{flex:1;border-top:3px solid #EF4825;padding-top:16px;font-size:22px;color:#cfd6dd}
 .ebar b{display:block;color:#fff;font-size:30px;margin-top:4px}
 .elogo{position:absolute;right:64px;bottom:262px;width:130px}
 .ecap{position:absolute;left:64px;right:240px;bottom:84px;font-size:34px;font-weight:700}

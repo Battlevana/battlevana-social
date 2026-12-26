@@ -34,7 +34,7 @@ fan_panel = ('<div style="position:relative;height:470px">' + "".join(
 text_panel = ('<div style="display:flex;gap:40px;align-items:center">'
               f'<img class="card" src="{CARD}" style="width:330px;transform:rotate(-2deg)">'
               '<div style="font-size:26px;line-height:1.45;opacity:.95;font-style:italic">"Allows Richard to propose marriage to Lily. If the proposal is accepted both players win; mix the cards in play, both libraries, and both graveyards as a shared deck."'
-              '<div style="font-style:normal;font-size:20px;font-weight:700;letter-spacing:2px;color:#F14624;margin-top:16px">SORCERY · FOUR WHITE MANA</div></div></div>')
+              '<div style="font-style:normal;font-size:20px;font-weight:700;letter-spacing:2px;color:#EF4825;margin-top:16px">SORCERY · FOUR WHITE MANA</div></div></div>')
 
 slides = [
  ("01_cover", cover_slide()),
@@ -50,7 +50,7 @@ slides = [
    "Richard slipped the card into an all-white deck and challenged Lily. Three games went by without drawing it.",
    "In the fourth game he was losing badly. Lily, a playtester herself, suggested he concede. He played on.",
    "Then he cast Proposal.",
-   "<b style=\"color:#F14624\">She said yes.</b>",
+   "<b style=\"color:#EF4825\">She said yes.</b>",
  ], hands_panel)),
  ("05_today", story_slide(680, "WHERE ARE THEY NOW", [
    "Proposal is one of the rarest Magic cards in existence. Most copies went to family.",

@@ -25,10 +25,10 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#001B2E}
 .post{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:OpenSans,sans-serif;color:#F6F6F6}
 .bg{position:absolute;inset:-60px;background-position:center;background-size:cover;filter:blur(28px) saturate(1.2);opacity:.6;transform:scale(1.1)}
 .shade{position:absolute;inset:0;background:
- radial-gradient(ellipse 70% 45% at 50% 47%, rgba(241,70,36,.30), rgba(241,70,36,0) 70%),
+ radial-gradient(ellipse 70% 45% at 50% 47%, rgba(239,72,37,.30), rgba(239,72,37,0) 70%),
  linear-gradient(180deg, rgba(0,27,46,.92) 0%, rgba(0,27,46,.35) 22%, rgba(0,27,46,.35) 68%, rgba(0,27,46,.97) 86%)}
 .top{position:absolute;top:56px;left:64px;right:64px;display:flex;align-items:center;justify-content:space-between}
-.tag{background:#F14624;color:#fff;font-family:Cinzel;font-weight:700;font-size:30px;letter-spacing:3px;padding:12px 26px;border-radius:6px}
+.tag{background:#EF4825;color:#fff;font-family:Cinzel;font-weight:700;font-size:30px;letter-spacing:3px;padding:12px 26px;border-radius:6px}
 .set{text-align:right;font-weight:700;font-size:22px;letter-spacing:2.5px;text-transform:uppercase;line-height:1.3;opacity:.92}
 .set small{display:block;font-weight:400;font-size:18px;letter-spacing:1.5px;opacity:.75;text-transform:none}
 .card{display:block;border-radius:4.6%/3.4%;box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 3px rgba(246,246,246,.08)}
@@ -37,9 +37,9 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#001B2E}
 .logo span{font-size:16px;font-weight:600;letter-spacing:2px;opacity:.8}
 .bottom{position:absolute;left:64px;right:64px;bottom:56px;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
 .name{font-family:Cinzel;font-weight:700;font-size:50px;line-height:1.05;letter-spacing:1.5px}
-.name em{display:block;font-style:normal;font-size:28px;letter-spacing:3px;color:#F14624;margin-top:4px}
+.name em{display:block;font-style:normal;font-size:28px;letter-spacing:3px;color:#EF4825;margin-top:4px}
 .meta{margin-top:12px;font-size:22px;font-weight:600;display:flex;align-items:center;gap:14px}
-.rar{display:inline-block;padding:5px 14px;border-radius:20px;font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;border:2px solid #F14624;color:#F14624}
+.rar{display:inline-block;padding:5px 14px;border-radius:20px;font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;border:2px solid #EF4825;color:#EF4825}
 .hook{margin-top:14px;font-size:23px;line-height:1.35;opacity:.9;max-width:700px}
 .count{display:none}
 """
@@ -102,7 +102,7 @@ def grid(slugs):
         cells += (f'<div style="display:flex;flex-direction:column;gap:12px">'
                   f'<img class="card" src="{DIR}/{s}.jpg" style="width:290px;box-shadow:0 18px 40px rgba(0,0,0,.6)">'
                   f'<div style="font-weight:700;font-size:20px;line-height:1.2">{e(n)}</div>'
-                  f'<div style="font-size:15px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#F14624">{e(c["r"])}{rep}</div></div>')
+                  f'<div style="font-size:15px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#EF4825">{e(c["r"])}{rep}</div></div>')
     body = (top("SPOILER ROUNDUP") +
             f'<div style="position:absolute;top:165px;left:0;right:0;display:grid;grid-template-columns:repeat(3,290px);gap:30px 40px;justify-content:center">{cells}</div>'
             f'<div class="bottom" style="align-items:center"><div class="hook" style="font-size:24px">Every new card, the moment it drops.<br><b>Find them all on battlevana.be</b></div>{LOGO}</div>')
@@ -121,7 +121,7 @@ def grid2(slugs, label, idx, total, sub=""):
         cells += (f'<div style="display:flex;flex-direction:column;gap:8px;width:{w}px">'
                   f'<img class="card" src="{DIR}/{s}.jpg" style="width:{w}px;box-shadow:0 18px 40px rgba(0,0,0,.6)">'
                   f'<div style="font-weight:700;font-size:{19 if n>6 else 21}px;line-height:1.2">{e(nm)}</div>'
-                  f'<div style="font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#F14624">{e(c["r"])}{rep}</div></div>')
+                  f'<div style="font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#EF4825">{e(c["r"])}{rep}</div></div>')
     body = (top("SPOILER ROUNDUP") + f'<div class="count">{idx} / {total}</div>'
             f'<div style="position:absolute;top:150px;left:64px;font-family:Cinzel;font-weight:700;font-size:44px;letter-spacing:2px">{e(label)}'
             f'<span style="font-family:OpenSans;font-size:20px;font-weight:600;letter-spacing:1px;opacity:.7;margin-left:18px">{n} cards{(" · " + e(sub)) if sub else ""}</span></div>'
@@ -140,7 +140,7 @@ def rgb(hx):
 
 def theme(h, mode, fmt):
     acc = ACCENTS[mode][fmt]
-    h = h.replace("#F14624", acc).replace("rgba(241,70,36,", f"rgba({rgb(acc)},")
+    h = h.replace("#EF4825", acc).replace("rgba(239,72,37,", f"rgba({rgb(acc)},")
     if acc in DARK_TEXT_ON:
         h = h.replace(".tag{background:" + acc + ";color:#fff", ".tag{background:" + acc + ";color:#001B2E")
     if mode == "light" and acc in LIGHT_TEXT:
@@ -178,12 +178,12 @@ def render(slides):
 def cta(slugs, idx=None, total=None):
     body = ('<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 90px">'
             '<img src="assets/logo_white_crop.png" style="width:300px">'
-            '<div class="name" style="font-size:54px;margin-top:44px;line-height:1.15">YOUR HOME FOR<br><span style="color:#F14624">MAGIC THE GATHERING</span></div>'
+            '<div class="name" style="font-size:54px;margin-top:44px;line-height:1.15">YOUR HOME FOR<br><span style="color:#EF4825">MAGIC THE GATHERING</span></div>'
             '<div class="hook" style="margin:22px auto 0;font-size:26px;max-width:760px">Every new spoiler and everything Magic on battlevana.be</div>'
-            '<div style="width:120px;height:3px;background:#F14624;margin:70px 0 60px"></div>'
+            '<div style="width:120px;height:3px;background:#EF4825;margin:70px 0 60px"></div>'
             '<div style="font-size:30px;font-weight:700">Looking for cards?</div>'
             '<div style="font-size:24px;opacity:.85;margin-top:8px">Check out our partner</div>'
             '<img src="assets/emjati-logo.svg" style="width:560px;margin-top:34px;filter:brightness(0) invert(1)">'
-            '<div style="font-size:22px;font-weight:700;letter-spacing:3px;margin-top:22px;color:#F14624">EMJATI.COM</div>'
+            '<div style="font-size:22px;font-weight:700;letter-spacing:3px;margin-top:22px;color:#EF4825">EMJATI.COM</div>'
             '</div>')
     return page(body, bg=f"{DIR}/{slugs[0]}_art.jpg")

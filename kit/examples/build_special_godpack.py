@@ -13,26 +13,26 @@ def head(tag="GOD PACKS"):
 
 def glow_bg():
     return ('<div style="position:absolute;inset:0;background:'
-            'radial-gradient(circle at 78% 30%, rgba(241,70,36,.28), rgba(241,70,36,0) 45%),'
-            'radial-gradient(circle at 15% 85%, rgba(241,70,36,.16), rgba(241,70,36,0) 40%)"></div>')
+            'radial-gradient(circle at 78% 30%, rgba(239,72,37,.28), rgba(239,72,37,0) 45%),'
+            'radial-gradient(circle at 15% 85%, rgba(239,72,37,.16), rgba(239,72,37,0) 40%)"></div>')
 
 def item(text):
     return ('<div style="display:flex;gap:16px;align-items:flex-start">'
-            '<div style="width:12px;height:12px;border-radius:50%;background:#F14624;margin-top:13px;flex-shrink:0"></div>'
+            '<div style="width:12px;height:12px;border-radius:50%;background:#EF4825;margin-top:13px;flex-shrink:0"></div>'
             f'<div style="font-size:26px;line-height:1.38">{e(text)}</div></div>')
 
 def box(title, odds, items):
     return ('<div style="background:rgba(0,27,46,.5);border:2px solid rgba(246,246,246,.14);border-radius:16px;padding:32px 34px">'
             f'<div class="name" style="font-size:52px;line-height:1">{title}</div>'
-            f'<div style="font-size:30px;font-weight:800;color:#F14624;margin-top:14px">{e(odds)}</div>'
+            f'<div style="font-size:30px;font-weight:800;color:#EF4825;margin-top:14px">{e(odds)}</div>'
             '<div style="display:flex;flex-direction:column;gap:10px;margin-top:20px">' + "".join(item(i) for i in items) + '</div></div>')
 
 cover = page(glow_bg() + head() +
-    '<div style="position:absolute;right:-30px;top:230px;width:640px;height:900px;border-radius:50%;background:radial-gradient(closest-side, rgba(241,70,36,.35), rgba(241,70,36,0))"></div>'
+    '<div style="position:absolute;right:-30px;top:230px;width:640px;height:900px;border-radius:50%;background:radial-gradient(closest-side, rgba(239,72,37,.35), rgba(239,72,37,0))"></div>'
     f'<img class="card" src="{CARD}" style="position:absolute;right:90px;top:300px;width:470px;transform:rotate(6deg)">'
     '<div style="position:absolute;left:64px;top:300px;width:470px">'
     '<div class="hook" style="font-size:30px;font-weight:700;letter-spacing:3px;opacity:.8;margin:0">NEW IN NAUCTIS</div>'
-    '<div class="name" style="font-size:124px;line-height:1;color:#F14624;margin-top:16px">GOD</div>'
+    '<div class="name" style="font-size:124px;line-height:1;color:#EF4825;margin-top:16px">GOD</div>'
     '<div class="name" style="font-size:124px;line-height:1">PACKS</div>'
     '<div class="hook" style="font-size:36px;margin-top:40px;line-height:1.35">A booster where every nonbasic card is a rare or mythic rare.</div></div>'
     f'<img src="{ICON}" style="position:absolute;left:64px;bottom:56px;width:150px">')
@@ -52,7 +52,7 @@ odds = page(glow_bg() + head() +
     f'<img src="{ICON}" style="position:absolute;right:64px;bottom:56px;width:120px">')
 
 celebrate = page(glow_bg() + head("YOU DID IT") +
-    '<div style="position:absolute;right:-20px;bottom:0;width:640px;height:960px;border-radius:50%;background:radial-gradient(closest-side, rgba(241,70,36,.35), rgba(241,70,36,0))"></div>'
+    '<div style="position:absolute;right:-20px;bottom:0;width:640px;height:960px;border-radius:50%;background:radial-gradient(closest-side, rgba(239,72,37,.35), rgba(239,72,37,0))"></div>'
     '<img src="vana/vana_laugh.png" style="position:absolute;right:-20px;bottom:0;height:900px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))">'
     f'<img class="card" src="{CARD}" style="position:absolute;right:300px;bottom:70px;width:360px;transform:rotate(-9deg)">'
     '<div style="position:absolute;left:64px;top:210px;width:490px">'
